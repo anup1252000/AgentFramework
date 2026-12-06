@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/EngineeringPlatform.Api/EngineeringPlatform.Api.csproj" />
+  </Folder>
+  <Folder Name="/tests/" />
+  <Folder Name="/tests/WorkflowTests/">
+    <Project Path="tests/WorkflowTests/EngineeringPlatform.WorkflowTests.csproj" />
+  </Folder>
+</Solution>

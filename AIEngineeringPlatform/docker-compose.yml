@@ -1,0 +1,47 @@
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: engineering
+      POSTGRES_USER: engineering
+      POSTGRES_PASSWORD: engineering
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U engineering -d engineering"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  rabbitmq:
+    image: rabbitmq:4-management
+    environment:
+      RABBITMQ_DEFAULT_USER: engineering
+      RABBITMQ_DEFAULT_PASS: engineering
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  api:
+    image: mcr.microsoft.com/dotnet/sdk:10.0
+    working_dir: /src
+    volumes:
+      - ./:/src
+    command: dotnet run --project src/EngineeringPlatform.Api/EngineeringPlatform.Api.csproj --no-launch-profile
+    environment:
+      ASPNETCORE_URLS: http://+:8080
+      Engineering__Profile: mock
+      Engineering__MaxUploadBytes: "10485760"
+      Engineering__ApiKey: "${ENGINEERING_API_KEY:?Set ENGINEERING_API_KEY before starting Compose}"
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy

@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="AIEngineeringPlatform/src/EngineeringPlatform.Api/EngineeringPlatform.Api.csproj" />
+  <Project Path="AIEngineeringPlatform/tests/WorkflowTests/EngineeringPlatform.WorkflowTests.csproj" />
+</Solution>
